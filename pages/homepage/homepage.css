@@ -1,0 +1,97 @@
+:root {
+    --primary-orange: #C2410C;
+    --hover-orange: #9A3412;
+    --page-background: #F5F7FA;
+    --card-background: #FFFFFF;
+    --sidebar: #17212F;
+    --primary-text: #111827;
+    --secondary-text: #64748B;
+    --border: #E2E8F0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 800px;
+    min-height: 600px;
+    display: flex;
+    background: var(--page-background);
+    color: var(--primary-text);
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 255px;
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar);
+    color: #FFFFFF;
+}
+
+.sidebar-nav {
+    flex: 1;
+}
+
+.nav-section {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 20px 12px 8px;
+}
+
+.nav-section + .nav-section {
+    border-top: 1px solid rgba(226, 232, 240, 0.09);
+    margin-top: 4px;
+    padding-top: 18px;
+}
+
+.nav-heading {
+    margin: 0 16px 8px;
+    color: #9DA9BA;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.nav-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 6px;
+    padding: 0 16px;
+    color: #D9E1EC;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 160ms ease, color 160ms ease;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    stroke-width: 1.8;
+}
+
+.nav-item:hover {
+    background: var(--hover-orange);
+    color: #FFFFFF;
+}
+
+.nav-item.active {
+    background: var(--primary-orange);
+    color: #FFFFFF;
+}
+
+.nav-item.active svg {
+    stroke: #FFFFFF;
+}
+
+.settings-item {
+    margin: 12px;
+}

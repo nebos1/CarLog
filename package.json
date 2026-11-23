@@ -1,0 +1,22 @@
+{
+  "name": "carlog",
+  "version": "1.0.0",
+  "description": "car owner app for managing everything in your business",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "npm run build:ts && electron .",
+    "build:ts": "tsc --project tsconfig.json",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "electron": "^45.4.1",
+    "lucide": "^1.77.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

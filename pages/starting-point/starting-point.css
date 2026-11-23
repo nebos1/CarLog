@@ -1,0 +1,93 @@
+:root {
+    --primary-orange: #C2410C;
+    --hover-orange: #9A3412;
+    --page-background: #F5F7FA;
+    --card-background: #FFFFFF;
+    --sidebar: #17212F;
+    --primary-text: #111827;
+    --secondary-text: #64748B;
+    --border: #E2E8F0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 28px 18px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 150px));
+    column-gap: 12px;
+    row-gap: 14px;
+    place-content: center;
+    justify-items: stretch;
+    background: var(--page-background);
+    color: var(--primary-text);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--primary-orange);
+    font-size: clamp(36px, 6vw, 52px);
+    letter-spacing: -1px;
+}
+
+p {
+    grid-column: 1 / -1;
+    margin: 0 0 18px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#register-button, #login-button {
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid var(--primary-orange);
+    border-radius: 7px;
+    background: var(--primary-orange);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+#login-button {
+    background: var(--card-background);
+    color: var(--primary-orange);
+}
+
+#register-button:hover {
+    background: var(--hover-orange);
+    border-color: var(--hover-orange);
+    transform: translateY(-1px);
+}
+
+#login-button:hover {
+    background: #FFF1EB;
+    transform: translateY(-1px);
+}
+
+#first-time {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 5px;
+    padding: 5px 4px;
+    border: 0;
+    background: transparent;
+    color: var(--primary-orange);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 150ms ease;
+}
+
+#first-time:hover { color: var(--hover-orange); }
+button:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 3px; }

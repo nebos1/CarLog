@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog</title>
+    <link rel="stylesheet" href="./homepage.css">
+</head>
+<body>
+    <aside class="sidebar" aria-label="Main navigation">
+        <nav class="sidebar-nav">
+            <section class="nav-section">
+                <h2 class="nav-heading">WORKSPACE</h2>
+                <a class="nav-item active" href="#dashboard" data-page="dashboard" aria-current="page">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="#workshop" data-page="workshop">
+                    <i data-lucide="wrench"></i>
+                    <span>Workshop</span>
+                </a>
+                <a class="nav-item" href="#vehicles" data-page="vehicles">
+                    <i data-lucide="car-front"></i>
+                    <span>Vehicles</span>
+                </a>
+                <a class="nav-item" href="#customers" data-page="customers">
+                    <i data-lucide="users"></i>
+                    <span>Customers</span>
+                </a>
+            </section>
+
+            <section class="nav-section">
+                <h2 class="nav-heading">MANAGEMENT</h2>
+                <a class="nav-item" href="#employees" data-page="employees">
+                    <i data-lucide="contact"></i>
+                    <span>Employees</span>
+                </a>
+                <a class="nav-item" href="#finances" data-page="finances">
+                    <i data-lucide="wallet"></i>
+                    <span>Finances</span>
+                </a>
+                <a class="nav-item" href="#inventory" data-page="inventory">
+                    <i data-lucide="package"></i>
+                    <span>Inventory</span>
+                </a>
+                <a class="nav-item" href="#reports" data-page="reports">
+                    <i data-lucide="chart-no-axes-combined"></i>
+                    <span>Reports</span>
+                </a>
+            </section>
+        </nav>
+
+        <a class="nav-item settings-item" href="#settings" data-page="settings">
+            <i data-lucide="settings"></i>
+            <span>Settings</span>
+        </a>
+    </aside>
+
+    <script src="../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="./homepage.js"></script>
+</body>
+</html>
