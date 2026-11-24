@@ -1,15 +1,4 @@
-:root {
-    --primary-orange: #C2410C;
-    --hover-orange: #9A3412;
-    --page-background: #F5F7FA;
-    --card-background: #FFFFFF;
-    --sidebar: #17212F;
-    --primary-text: #111827;
-    --secondary-text: #64748B;
-    --border: #E2E8F0;
-}
-
-* { box-sizing: border-box; }
+@import url("../../root.css");
 
 body {
     min-height: 100vh;
@@ -21,8 +10,8 @@ body {
     row-gap: 14px;
     place-content: center;
     justify-items: stretch;
-    background: var(--page-background);
-    color: var(--primary-text);
+    background: var(--main-bg);
+    color: var(--secondary-bg);
     font-family: Arial, sans-serif;
     text-align: center;
 }
@@ -46,10 +35,10 @@ p {
 #manager-button, #worker-button {
     min-height: 44px;
     padding: 10px 18px;
-    border: 1px solid var(--primary-orange);
+    border: 0;
     border-radius: 7px;
-    background: var(--primary-orange);
-    color: white;
+    background: var(--primary-btns);
+    color: var(--primary-text);
     font: inherit;
     font-size: 14px;
     font-weight: 600;
@@ -58,19 +47,14 @@ p {
 }
 
 #worker-button {
-    background: var(--card-background);
-    color: var(--primary-orange);
+    background: var(--secondary-btns);
+    color: var(--primary-text);
 }
 
 #manager-button:hover {
-    background: var(--hover-orange);
-    border-color: var(--hover-orange);
-    transform: translateY(-1px);
+    background: var(--primary-btns-hover);
 }
 
 #worker-button:hover {
-    background: #FFF1EB;
-    transform: translateY(-1px);
+    background: var(--secondary-btns-hover);
 }
-
-button:focus-visible { outline: 2px solid var(--primary-orange); outline-offset: 3px; }

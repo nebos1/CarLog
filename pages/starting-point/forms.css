@@ -1,0 +1,81 @@
+@import url("../root.css");
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--main-bg);
+    color: var(--secondary-bg);
+    font-family: Arial, sans-serif;
+}
+
+.account-form,
+.login-form {
+    width: min(100%, 460px);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.login-form {
+    max-width: 380px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.field input {
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--secondary-bg);
+    font: inherit;
+}
+
+.field input[readonly] {
+    background: var(--main-bg);
+    color: var(--secondary-text);
+}
+
+.field-error,
+.error {
+    color: var(--error);
+    font-size: 12px;
+}
+
+.field-error:empty,
+.error:empty {
+    display: none;
+}
+
+.form-submit {
+    min-height: 42px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--primary-btns);
+    color: var(--primary-text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-submit:hover {
+    background: var(--primary-btns-hover);
+}

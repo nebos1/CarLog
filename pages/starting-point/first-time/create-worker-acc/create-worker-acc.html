@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="./create-worker-acc.css">
 </head>
 <body>    
-    <form id="worker-form" novalidate>
+    <form id="worker-form" class="account-form" novalidate>
         <div class="field">
             <label for="firstName">First name</label>
             <input placeholder="Ivan" type="text" id="firstName" required />
@@ -69,7 +69,7 @@
         </div>
 
         <div id="error-msg" class="error" role="status" aria-live="polite"></div>
-        <button id="create-worker-acc" type="submit">Create worker account</button>
+        <button id="create-worker-acc" class="form-submit" type="submit">Create worker account</button>
     </form>
     <script defer src="../../../../dist/pages/starting-point/first-time/create-worker-acc/create-worker-acc.js"></script>
 
