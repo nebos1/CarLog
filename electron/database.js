@@ -1,0 +1,34 @@
+const { DatabaseSync } = require("node:sqlite");
+const { app } = require("electron");
+const path = require("node:path");
+const fs = require("node:fs");
+
+let db;
+
+function InitializeDatabase() {
+    const userDataPath = app.getPath("userData");
+    fs.mkdirSync(userDataPath, { recursive: true });
+
+    const databasePath = path.join(userDataPath, "carlog.db");
+    const schema = fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8");
+    db = new DatabaseSync(databasePath);
+
+    db.exec(`
+        PRAGMA foreign_keys = ON;
+        PRAGMA journal_mode = WAL;
+        PRAGMA synchronous = NORMAL;
+        PRAGMA temp_store = MEMORY;
+        PRAGMA cache_size = 100000;
+    `);
+    db.exec(schema);
+
+    // expected path: C:\Users\<username>\AppData\Roaming\carlog\carlog.db
+    console.log("Database initialized at:", databasePath);
+}
+
+function getDatabase() {
+    if (!db) throw new Error("Database not initialized.");
+    return db;
+}
+
+module.exports = { InitializeDatabase, getDatabase };

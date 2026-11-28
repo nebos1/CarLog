@@ -1,0 +1,43 @@
+type AccountRole = "manager" | "worker";
+
+interface BaseAccount {
+    firstName: string;
+    secondName?: string; // optional
+    lastName: string;
+    username: string;
+    password: string;
+    photo?: File; // optional
+    phone: string;
+    createdAt: Date;
+}
+
+interface ManagerAccount extends BaseAccount {
+    role: "manager";
+}
+
+interface WorkerAccount extends BaseAccount {
+    role: "worker";
+    position?: string;
+}
+
+interface LoginCredentials {
+    username: string;
+    password: string;
+}
+
+// can be everyone
+interface AuthenticatedUser {
+    id: number;
+    username: string;
+    firstName: string;
+    lastName: string;
+    role: AccountRole;
+}
+
+type LoginResult = | {
+    success: true;
+    user: AuthenticatedUser;
+}| {
+    success: false;
+    message: string;
+};

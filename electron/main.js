@@ -1,10 +1,11 @@
 const { app, BrowserWindow } = require('electron');
 const path = require('node:path');
+const { InitializeDatabase } = require("./database.js");
 
 function createWindow() {
     const win = new BrowserWindow({
-        width: 800,
-        height: 600,
+        startingWidth: 800,
+        startingHeight: 600,
 
         minWidth: 800,
         minHeight: 600,
@@ -25,7 +26,7 @@ function createWindow() {
                 standard: 'Arial'
             },
             defaultFontSize: 16,
-            devTools: true,
+            devTools: false,
             enableWebSQL: false,
             spellcheck: false,
             textAreasAreResizable: false,
@@ -47,7 +48,13 @@ function createWindow() {
     });
 }
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+    InitializeDatabase();
+    createWindow();
+}).catch((error) => {
+    console.error('CarLog could not start:', error);
+    app.exit(1);
+});
 
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') {
