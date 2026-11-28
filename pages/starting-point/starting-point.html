@@ -8,12 +8,27 @@
     <script defer src="./starting-point.js"></script>
 </head>
 <body>
+    <div class="page-history">
+        <button class="arrow-back">
+            <i data-lucide="arrow-left"></i>
+        </button>
+        <button class="arrow-forward">
+            <i data-lucide="arrow-right"></i>
+        </button>
+    </div>
+
     <h1>CarLog</h1>
-    <p>your place to manage everything fast, easy, and secure</p>
+    <p>Your place to manage everything fast, easy, and secure.</p>
     
-    <button id="manager-login" type="button">Manager login</button>
-    <button id="worker-button" type="button">Worker login</button>
+    <div class="login-buttons">
+        <button id="manager-login" >Manager login</button>
+        <button id="worker-button" >Worker login</button>
+    </div>
 
     <button id="first-time">first time using CarLog?</button>
+
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo/lifo.js"></script>
 </body>
 </html>

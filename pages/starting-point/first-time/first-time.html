@@ -7,10 +7,26 @@
     <link rel="stylesheet" href="./first-time.css">
 </head>
 <body>
-    <h1>Create fast, simple and secure account under 1 minute</h1>
+    <div class="page-history">
+        <button class="arrow-back">
+            <i data-lucide="arrow-left"></i>
+        </button>
+        <button class="arrow-forward">
+            <i data-lucide="arrow-right"></i>
+        </button>
+    </div>
+
+    <h1>Create fast and simple account in under a minute.</h1>
+
+    <div class="account-type-buttons">
+        <button id="manager-button" >Manager</button>
+        <button id="worker-button" >Worker</button>
+    </div>
     <p>Who you are?</p>
-    <button id="manager-button" type="button">Manager</button>
-    <button id="worker-button" type="button">Worker</button>
-    <script defer src="./first-time.js"></script>
+
+    <script src="../../../assets/vendor/lucide.min.js"></script>
+    <script src="../../../assets/lucide-icons.js"></script>
+    <script src="../../components/lifo/lifo.js"></script>
+    <script src="./first-time.js"></script>
 </body>
 </html>

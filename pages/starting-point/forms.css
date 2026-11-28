@@ -14,7 +14,8 @@ body {
 
 .account-form,
 .login-form {
-    width: min(100%, 460px);
+    width: 100%;
+    max-width: 460px;
     padding: 24px;
     display: flex;
     flex-direction: column;

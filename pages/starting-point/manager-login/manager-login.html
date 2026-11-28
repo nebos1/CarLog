@@ -7,17 +7,32 @@
     <link rel="stylesheet" href="./manager-login.css">
 </head>
 <body>
+    <div class="page-history">
+        <button class="arrow-back">
+            <i data-lucide="arrow-left"></i>
+        </button>
+        <button class="arrow-forward">
+            <i data-lucide="arrow-right"></i>
+        </button>
+    </div>
+
     <form class="login-form" id="manager-login-form" method="post">
         <h1>Manager login</h1>
         <div class="field">
             <label for="username">Username</label>
-            <input id="username" name="username" type="text" autocomplete="username">
+            <input id="username" name="username" type="text" required>
+            <span class="username-error field-error"></span>
         </div>
         <div class="field">
             <label for="password">Password</label>
-            <input id="password" name="password" type="password" autocomplete="current-password">
+            <input id="password" name="password" type="password" required>
+            <span class="password-error field-error"></span>
         </div>
         <button class="form-submit" type="submit">Log in</button>
     </form>
+
+    <script src="../../../assets/vendor/lucide.min.js"></script>
+    <script src="../../../assets/lucide-icons.js"></script>
+    <script src="../../components/lifo/lifo.js"></script>
 </body>
 </html>
