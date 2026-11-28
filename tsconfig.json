@@ -13,7 +13,10 @@
     "outDir": "dist"
   },
   "include": [
-    "pages/starting-point/first-time/create-manager-acc/create-manager-acc.ts",
-    "pages/starting-point/first-time/create-worker-acc/create-worker-acc.ts"
+      "pages/**/*.ts"
+  ],
+  "exclude": [
+      "node_modules",
+      "dist"
   ]
 }
