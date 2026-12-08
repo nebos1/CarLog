@@ -80,5 +80,4 @@ workerForm.addEventListener("submit", (event) => {
         position: positionInput
     };
 
-    void workerAccount;
 });

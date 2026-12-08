@@ -1,6 +1,7 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 const path = require('node:path');
 const { InitializeDatabase } = require("./database.js");
+const { createAccount, login } = require("./services/auth.js");
 
 function createWindow() {
     const win = new BrowserWindow({
@@ -46,6 +47,9 @@ function createWindow() {
             win.webContents.toggleDevTools();
         }
     });
+
+    ipcMain.handle("auth:signup", (_event, account) => createAccount(account));
+    ipcMain.handle("auth:login", (_event, credentials) => login(credentials));
 }
 
 app.whenReady().then(() => {

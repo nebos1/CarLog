@@ -10,7 +10,7 @@ function InitializeDatabase() {
     fs.mkdirSync(userDataPath, { recursive: true });
 
     const databasePath = path.join(userDataPath, "carlog.db");
-    const schema = fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8");
+    const schemaPath = path.join(__dirname, "database", "auth", "tables", "accounts.sql");
     db = new DatabaseSync(databasePath);
 
     db.exec(`
@@ -20,7 +20,7 @@ function InitializeDatabase() {
         PRAGMA temp_store = MEMORY;
         PRAGMA cache_size = 100000;
     `);
-    db.exec(schema);
+    db.exec(fs.readFileSync(schemaPath, "utf-8"));
 
     // expected path: C:\Users\<username>\AppData\Roaming\carlog\carlog.db
     console.log("Database initialized at:", databasePath);

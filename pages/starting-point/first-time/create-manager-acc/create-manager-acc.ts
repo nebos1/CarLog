@@ -78,5 +78,4 @@ managerForm.addEventListener("submit", (event) => {
         createdAt: new Date()
     };
 
-    void managerAccount;
 });
