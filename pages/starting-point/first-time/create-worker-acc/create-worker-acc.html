@@ -54,7 +54,7 @@
 
         <div class="field">
             <label for="photo">Photo (optional - recommended)</label>
-            <input type="file" id="photo" accept="image/*" />
+            <input type="file" id="photo" accept="image/png,image/jpeg" />
             <span class="photo-error field-error"></span>
         </div>
 
@@ -76,9 +76,13 @@
             <span class="position-error field-error"></span>
         </div>
 
-        <div id="error-msg" class="error" role="status" aria-live="polite"></div>
         <button id="create-worker-acc" class="form-submit" type="submit">Create worker account</button>
+        <div id="error-msg" class="error" role="status" aria-live="polite"></div>
     </form>
+    <dialog class="signup-success" aria-labelledby="signup-success-message">
+        <p id="signup-success-message">Account created successfully!</p>
+        <form method="dialog"><button class="form-submit" autofocus>OK</button></form>
+    </dialog>
     <script src="../../../../assets/vendor/lucide.min.js"></script>
     <script src="../../../../assets/lucide-icons.js"></script>
     <script src="../../../components/lifo/lifo.js"></script>

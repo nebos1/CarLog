@@ -80,3 +80,29 @@ body {
 .form-submit:hover {
     background: var(--primary-btns-hover);
 }
+
+.account-form .error {
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.signup-success {
+    padding: 24px;
+    color: var(--secondary-bg);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.signup-success p {
+    margin: 0 0 12px;
+}
+
+.signup-success button {
+    min-width: 80px;
+}
+
+.signup-success::backdrop {
+    background: rgb(17 24 39 / 45%);
+}

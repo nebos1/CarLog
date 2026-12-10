@@ -22,6 +22,11 @@ function InitializeDatabase() {
     `);
     db.exec(fs.readFileSync(schemaPath, "utf-8"));
 
+    // Existing installations already have the accounts table.
+    if (!db.prepare("PRAGMA table_info(accounts)").all().some(column => column.name === "photo")) {
+        db.exec("ALTER TABLE accounts ADD COLUMN photo BLOB");
+    }
+
     // expected path: C:\Users\<username>\AppData\Roaming\carlog\carlog.db
     console.log("Database initialized at:", databasePath);
 }

@@ -21,6 +21,7 @@ function createWindow() {
 
         autoHideMenuBar: true,
         webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
             nodeIntegration: false,
             contextIsolation: true,
             defaultFontFamily: {
@@ -48,13 +49,17 @@ function createWindow() {
         }
     });
 
-    ipcMain.handle("auth:signup", (_event, account) => createAccount(account));
-    ipcMain.handle("auth:login", (_event, credentials) => login(credentials));
 }
 
 app.whenReady().then(() => {
     InitializeDatabase();
+    ipcMain.handle("auth:signup", (_event, account) => createAccount(account));
+    ipcMain.handle("auth:login", (_event, credentials) => login(credentials));
     createWindow();
+
+    app.on('activate', function() {
+        if(BrowserWindow.getAllWindows().length === 0) createWindow() 
+    })
 }).catch((error) => {
     console.error('CarLog could not start:', error);
     app.exit(1);

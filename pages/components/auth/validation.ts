@@ -26,7 +26,7 @@ namespace AuthValidation {
     export function photo(file?: File): boolean {
         if (!file) return true;
 
-        return file.type.startsWith("image/") && file.size <= 5 * 1024 * 1024;
+        return (file.type === "image/png" || file.type === "image/jpeg") && file.size <= 5 * 1024 * 1024;
     }
 
     export function required(value: string): boolean {

@@ -9,8 +9,17 @@ const managerForm = document.getElementById("manager-form") as HTMLFormElement;
 const managerCreatedAtInput = document.getElementById("createdAt") as HTMLInputElement;
 managerCreatedAtInput.value = formatManagerDate(new Date());
 
-managerForm.addEventListener("submit", (event) => {
+const managerError = document.getElementById("error-msg") as HTMLElement;
+const managerSuccess = document.querySelector(".signup-success") as HTMLDialogElement;
+managerSuccess.addEventListener("close", () => {
+    window.location.replace("../../starting-point.html");
+});
+
+managerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const submit = managerForm.querySelector(".form-submit") as HTMLButtonElement;
+    if (submit.disabled) return;
+    managerError.textContent = "";
     let hasErrors = false;
     document.querySelectorAll(".field-error").forEach((element) => {
         element.textContent = "";
@@ -56,7 +65,7 @@ managerForm.addEventListener("submit", (event) => {
         showFieldError("confirmPassword-error", "Passwords do not match.");
     }
     if (!AuthValidation.photo(photo)) {
-        showFieldError("photo-error", "Choose an image file up to 5 MB.");
+        showFieldError("photo-error", "Choose a PNG or JPEG up to 5 MB.");
     }
     if (!phoneInput) {
         showFieldError("phone-error", "Phone is required.");
@@ -66,16 +75,30 @@ managerForm.addEventListener("submit", (event) => {
 
     if (hasErrors) return;
 
-    const managerAccount: ManagerAccount = {
+    const managerAccount: SignupRequest = {
         role: "manager",
         firstName: firstNameInput,
         secondName: secondNameInput,
         lastName: lastNameInput,
         username: usernameInput,
         password: passwordInput,
-        photo,
         phone: phoneInput,
         createdAt: new Date()
     };
+
+    submit.disabled = true;
+    try {
+        if (photo) managerAccount.photo = await photo.arrayBuffer();
+        const result = await window.CarLog.signup(managerAccount);
+        if (result.success) {
+            managerSuccess.showModal();
+        } else {
+            managerError.textContent = result.message;
+        }
+    } catch (error) {
+        managerError.textContent = "An error occurred while creating the manager account!";
+    } finally {
+        submit.disabled = managerSuccess.open;
+    }
 
 });

@@ -9,8 +9,17 @@ const workerForm = document.getElementById("worker-form") as HTMLFormElement;
 const workerCreatedAtInput = document.getElementById("createdAt") as HTMLInputElement;
 workerCreatedAtInput.value = formatWorkerDate(new Date());
 
-workerForm.addEventListener("submit", (event) => {
+const workerError = document.getElementById("error-msg") as HTMLElement;
+const workerSuccess = document.querySelector(".signup-success") as HTMLDialogElement;
+workerSuccess.addEventListener("close", () => {
+    window.location.replace("../../starting-point.html");
+});
+
+workerForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const submit = workerForm.querySelector(".form-submit") as HTMLButtonElement;
+    if (submit.disabled) return;
+    workerError.textContent = "";
     let hasErrors = false;
     document.querySelectorAll(".field-error").forEach((element) => {
         element.textContent = "";
@@ -57,7 +66,7 @@ workerForm.addEventListener("submit", (event) => {
         showFieldError("confirmPassword-error", "Passwords do not match.");
     }
     if (!AuthValidation.photo(photo)) {
-        showFieldError("photo-error", "Choose an image file up to 5 MB.");
+        showFieldError("photo-error", "Choose a PNG or JPEG up to 5 MB.");
     }
     if (!phoneInput) {
         showFieldError("phone-error", "Phone is required.");
@@ -67,17 +76,31 @@ workerForm.addEventListener("submit", (event) => {
 
     if (hasErrors) return;
 
-    const workerAccount: WorkerAccount = {
+    const workerAccount: SignupRequest = {
         role: "worker",
         firstName: firstNameInput,
         secondName: secondNameInput,
         lastName: lastNameInput,
         username: usernameInput,
         password: passwordInput,
-        photo,
         phone: phoneInput,
         createdAt: new Date(),
         position: positionInput
     };
+
+    submit.disabled = true;
+    try {
+        if (photo) workerAccount.photo = await photo.arrayBuffer();
+        const result = await window.CarLog.signup(workerAccount);
+        if (result.success) {
+            workerSuccess.showModal();
+        } else {
+            workerError.textContent = result.message;
+        }
+    } catch (error) {
+        workerError.textContent = "An error occurred while creating the worker account!";
+    } finally {
+        submit.disabled = workerSuccess.open;
+    }
 
 });

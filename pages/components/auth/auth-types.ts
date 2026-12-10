@@ -21,6 +21,7 @@ interface WorkerAccount extends BaseAccount {
 }
 
 interface LoginCredentials {
+    role: AccountRole;
     username: string;
     password: string;
 }
@@ -41,3 +42,28 @@ type LoginResult = | {
     success: false;
     message: string;
 };
+
+interface SignupRequest {
+    role: AccountRole;
+    firstName: string;
+    secondName?: string;
+    lastName: string;
+    username: string;
+    password: string;
+    phone: string;
+    photo?: ArrayBuffer;
+    position?: string;
+    createdAt: Date;
+}
+
+interface SignupResult {
+    success: boolean;
+    message: string;
+}
+
+interface Window {
+    CarLog: {
+        signup: (request: SignupRequest) => Promise<SignupResult>;
+        login: (credentials: LoginCredentials) => Promise<LoginResult>;
+    }
+}
