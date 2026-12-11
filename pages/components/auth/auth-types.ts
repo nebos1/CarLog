@@ -65,5 +65,7 @@ interface Window {
     CarLog: {
         signup: (request: SignupRequest) => Promise<SignupResult>;
         login: (credentials: LoginCredentials) => Promise<LoginResult>;
+        getCurrentUser: () => Promise<AuthenticatedUser | null>;
+        logout: () => Promise<boolean>;
     }
 }

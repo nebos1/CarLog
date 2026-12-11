@@ -7,14 +7,7 @@
     <link rel="stylesheet" href="./homepage.css">
 </head>
 <body>
-    <div class="page-history">
-        <button class="arrow-back">
-            <i data-lucide="arrow-left"></i>
-        </button>
-        <button class="arrow-forward">
-            <i data-lucide="arrow-right"></i>
-        </button>
-    </div>
+
 
     <aside class="sidebar">
         <nav class="sidebar-nav">
@@ -59,11 +52,25 @@
             </section>
         </nav>
 
+        <p id="signed-in-user"></p>
+        <button id="logout-button" type="button">Log out</button>
+        
         <a class="nav-item settings-item" href="#settings">
             <i data-lucide="settings"></i>
             <span>Settings</span>
         </a>
     </aside>
+
+    <main class="workspace">
+        <div class="page-history">
+            <button class="arrow-back" aria-label="Go back">
+                <i data-lucide="arrow-left"></i>
+            </button>
+            <button class="arrow-forward" aria-label="Go forward">
+                <i data-lucide="arrow-right"></i>
+            </button>
+        </div>
+    </main>
 
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../components/lifo/lifo.js"></script>

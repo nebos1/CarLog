@@ -3,13 +3,17 @@ const path = require('node:path');
 const { InitializeDatabase } = require("./database.js");
 const { createAccount, login } = require("./services/auth.js");
 
+const minimumWidth = 800;
+const minimumHeight = 600;
+let currentUser = null;
+
 function createWindow() {
     const win = new BrowserWindow({
-        startingWidth: 800,
-        startingHeight: 600,
+        width: minimumWidth,
+        height: minimumHeight,
 
-        minWidth: 800,
-        minHeight: 600,
+        minWidth: minimumWidth,
+        minHeight: minimumHeight,
 
         resizable: true,
         maximizable: true,
@@ -54,7 +58,23 @@ function createWindow() {
 app.whenReady().then(() => {
     InitializeDatabase();
     ipcMain.handle("auth:signup", (_event, account) => createAccount(account));
-    ipcMain.handle("auth:login", (_event, credentials) => login(credentials));
+    ipcMain.handle("auth:login", async (_event, credentials) => {
+        const result = await login(credentials);
+
+        if (result.success) {
+            currentUser = result.user;
+        } else {
+            currentUser = null;
+        }
+        return result;
+    });
+    ipcMain.handle("auth:getCurrentUser", () => {
+        return currentUser;
+    });
+    ipcMain.handle("auth:logout", () => {
+        currentUser = null;
+        return true;
+    });
     createWindow();
 
     app.on('activate', function() {
