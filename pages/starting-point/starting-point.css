@@ -13,7 +13,7 @@ body {
 
 h1 {
     margin: 0 0 10px;
-    color: var(--secondary-btns);
+    color: var(--secondary-bg);
     font-size: 42px;
     letter-spacing: -1px;
 }
@@ -21,7 +21,7 @@ h1 {
 p {
     margin: 0 0 24px;
     font-size: 15px;
-    color: #526379;
+    color: var(--muted);
 }
 
 a {

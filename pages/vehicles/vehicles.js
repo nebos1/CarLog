@@ -11,9 +11,6 @@ const optionsPanel = document.getElementById("vehicle-options-panel");
 const emptyState = document.getElementById("vehicle-empty-state");
 const count = document.getElementById("vehicle-count");
 const options = document.querySelector(".vehicle-options");
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "UTC"
-});
 let vehicles = [];
 
 const shortMakes = {
@@ -41,13 +38,13 @@ function showMileageFlag(card, info) {
     if (info.status === "Rolled back") flag.classList.add("rolled-back");
     flag.hidden = false;
     flag.href = card.querySelector(".vehicle-link").href;
-    const label = info.unit === "h" ? "Hour meter" : "Odometer";
+    const label = info.unit === "h" ? t("Hour meter") : t("Odometer");
     flag.querySelector(".meter-label").textContent = label;
     flag.setAttribute("aria-label", info.status + ". " + label + " " + mileageText(info.reading, info.unit) + ". " + actualText(info));
-    flag.querySelector(".flag-title").textContent = info.status;
+    flag.querySelector(".flag-title").textContent = t(info.status);
     flag.querySelector(".flag-reading").textContent = mileageText(info.reading, info.unit);
-    flag.querySelector(".actual-label").textContent = info.estimated ? "Estimated" : "Actual";
-    flag.querySelector(".flag-actual").textContent = info.actual == null ? "Unknown" : mileageText(info.actual, info.unit);
+    flag.querySelector(".actual-label").textContent = info.estimated ? t("Estimated") : t("Actual");
+    flag.querySelector(".flag-actual").textContent = info.actual == null ? t("Unknown") : mileageText(info.actual, info.unit);
     flag.querySelector(".flag-difference").textContent = differenceText(info.reading, info.actual, info.estimated, info.unit);
     flag.querySelector(".difference-line").hidden = info.actual == null || info.reading == null;
 }
@@ -61,7 +58,7 @@ function createCard(vehicle) {
         if (title) field.title = title;
     }
 
-    const plate = vehicle.registration_plate || "Plate unrecorded";
+    const plate = vehicle.registration_plate || t("Plate unrecorded");
     card.querySelector(".vehicle-link").href = "./vehicle-details.html?id=" + vehicle.id;
     setField("name", vehicle.make + " " + vehicle.model);
     setField("registration-plate", plate);
@@ -69,17 +66,20 @@ function createCard(vehicle) {
     setField("vin", vehicle.vin);
     setField("year", vehicle.manufacture_year || "—");
     setField("engine", vehicle.engine_code || "—");
-    setField("gearbox", vehicle.gearbox === "Semi-automatic" ? "Semi-auto" : vehicle.gearbox || "—");
+    let gearbox = t(vehicle.gearbox) || "—";
+    if (vehicle.gearbox === "Semi-automatic") gearbox = t("Semi-auto");
+    if (bulgarian && vehicle.gearbox === "Automatic") gearbox = "Автомат";
+    setField("gearbox", gearbox, t(vehicle.gearbox));
     showSilhouette(card.querySelector(".silhouette"), vehicle.silhouette);
 
     const visit = Date.parse(vehicle.visit_date);
     if (!Number.isNaN(visit)) {
         const date = card.querySelector("time");
         date.dateTime = vehicle.visit_date;
-        date.textContent = dateFormat.format(visit);
+        date.textContent = formatDate(vehicle.visit_date);
     }
 
-    card.querySelector("footer p").textContent = vehicle.summary || "No service history yet";
+    card.querySelector("footer p").textContent = vehicle.summary || t("No service history yet");
     return card;
 }
 
@@ -101,7 +101,8 @@ function renderVehicles() {
         const plate = compactPlate(vehicle.registration_plate).toLowerCase();
         const text = [
             vehicle.vin, displayName(vehicle), vehicle.make + " " + vehicle.model,
-            info.label, info.group, vehicle.manufacture_year, vehicle.engine_code, vehicle.gearbox
+            info.label, info.group, t(info.label), t(info.group), vehicle.manufacture_year,
+            vehicle.engine_code, vehicle.gearbox, t(vehicle.gearbox)
         ].join(" ").toLowerCase();
         return plate.includes(plateQuery) || text.includes(query);
     });
@@ -124,7 +125,7 @@ function renderVehicles() {
     count.textContent = matches.length;
     if (matches.length < vehicles.length) count.textContent += " of " + vehicles.length;
     emptyState.hidden = matches.length > 0;
-    emptyState.textContent = vehicles.length ? "No vehicles match your search and filters." : "No vehicles saved yet.";
+    emptyState.textContent = vehicles.length ? t("No vehicles match your search and filters.") : t("No vehicles saved yet.");
     const filtered = type !== "all" || gearbox !== "all" || sortBy !== "default";
     optionsToggle.classList.toggle("has-options", filtered);
 }
@@ -134,7 +135,7 @@ function updateOrder() {
     if (sortSelect.value === "default") {
         sortOrder.replaceChildren();
     } else if (sortSelect.value === "visit_date") {
-        sortOrder.replaceChildren(new Option("Newest first", "desc"), new Option("Oldest first", "asc"));
+        sortOrder.replaceChildren(new Option(t("Newest first"), "desc"), new Option(t("Oldest first"), "asc"));
     } else {
         sortOrder.replaceChildren(new Option("A–Z", "asc"), new Option("Z–A", "desc"));
     }
@@ -190,7 +191,7 @@ window.onpageshow = async () => {
     } catch (error) {
         console.error(error);
         vehicleGrid.replaceChildren();
-        emptyState.textContent = "Could not load vehicles. Please try again.";
+        emptyState.textContent = t("Could not load vehicles. Please try again.");
         emptyState.hidden = false;
     }
 };

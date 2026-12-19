@@ -2,7 +2,7 @@
 
 #vin {
     margin-left: 8px;
-    color: #475569;
+    color: var(--muted);
     font-family: Consolas, monospace;
 }
 
@@ -10,6 +10,35 @@
     display: grid;
     grid-template-columns: 1fr 1fr 2fr;
     gap: 14px;
+}
+
+.reminder-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--secondary-bg);
+}
+
+.reminder-toggle svg {
+    width: 18px;
+    color: var(--accent);
+}
+
+#remind {
+    margin: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary-btns);
+}
+
+#reminder-fields {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
 }
 
 #date {
@@ -40,7 +69,7 @@ textarea {
     padding: 9px 10px;
     margin-top: 6px;
     border-radius: 6px;
-    border: 1px solid #d6dde5;
+    border: 1px solid var(--border);
     resize: vertical;
 }
 
@@ -53,7 +82,7 @@ textarea {
 
 .headings {
     font-size: 13px;
-    color: #475569;
+    color: var(--muted);
 }
 
 .part-row {
@@ -92,7 +121,7 @@ output {
 
 .remove:hover {
     color: var(--error);
-    background: #fef2f2;
+    background: var(--danger-hover);
 }
 
 .remove svg, #add-part svg {
@@ -106,7 +135,7 @@ output {
     gap: 5px;
     font-size: 14px;
     font-weight: bold;
-    color: var(--primary-btns);
+    color: var(--accent);
 }
 
 #add-part:hover {
@@ -117,7 +146,7 @@ output {
 .totals {
     width: 290px;
     margin: -32px 46px 0 auto;
-    color: #475569;
+    color: var(--muted);
 }
 
 .totals div, .totals label {
@@ -153,10 +182,9 @@ output {
 
 #meter-note {
     font-size: 13px;
-    color: var(--primary-btns);
+    color: var(--accent);
     margin: 6px 0 0;
 }
-
 
 @media (max-width: 1080px) {
     .visit-fields {

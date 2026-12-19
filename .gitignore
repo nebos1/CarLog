@@ -1,2 +1,9 @@
-/node_modules
-/dist
+# Installed project dependencies
+/node_modules/
+
+# Electron build output
+/dist/
+/release/
+
+# Generated from assets/logo.png for installer builds
+/assets/icons/

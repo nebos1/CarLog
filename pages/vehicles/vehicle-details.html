@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarLog | Vehicle details</title>
+    <script src="../components/preferences.js"></script>
     <link rel="stylesheet" href="./vehicle-details.css">
 </head>
 <body>
@@ -104,6 +105,7 @@
 
         <div class="history-heading" id="history-heading" hidden>
             <h2>Service history <span id="total"></span></h2>
+            <a id="vehicle-reminders"><i data-lucide="bell"></i>Reminders</a>
             <a id="add-service"><i data-lucide="plus"></i>Add service record</a>
             <div class="history-controls" id="controls">
                 <label class="search">
@@ -121,6 +123,19 @@
             <p id="empty-message"></p>
         </div>
     </main>
+
+    <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-note">
+        <h2 id="delete-title"><i data-lucide="trash-2"></i>Delete service record?</h2>
+        <div class="record-summary">
+            <strong id="delete-summary"></strong>
+            <span id="delete-info"></span>
+        </div>
+        <p id="delete-note" role="status"></p>
+        <form method="dialog">
+            <button type="submit" autofocus>Cancel</button>
+            <button class="confirm-delete" id="confirm-delete" type="button">Delete record</button>
+        </form>
+    </dialog>
 
     <template id="visit-template">
         <details class="visit">
@@ -145,9 +160,16 @@
                     <div class="sum"><strong>Total</strong><strong class="cost"></strong></div>
                 </div>
             </div>
+            <div class="record-actions">
+                <a class="edit-record"><i data-lucide="pencil"></i>Edit record</a>
+                <button class="delete-record" type="button" aria-haspopup="dialog">
+                    <i data-lucide="trash-2"></i>Delete
+                </button>
+            </div>
         </details>
     </template>
     <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../../assets/lucide-icons.js"></script>
     <script src="../components/lifo.js"></script>

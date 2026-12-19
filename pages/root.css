@@ -14,6 +14,49 @@
     --border: #E2E8F0;
     --arrows-lifo: #9d9d9d;
     --arrows-lifo-hover: #3d3d3d;
+    --accent: var(--primary-btns);
+    --muted: #475569;
+    --inset: #f2f3f5;
+    --hover: #fff3eb;
+    --danger: #b91c1c;
+    --danger-hover: #fef2f2;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --main-bg: #101721;
+    --secondary-bg: #f3f6fb;
+    --surface: #1d2939;
+    --border: #39495e;
+    --muted: #c2cede;
+    --inset: #2a384b;
+    --hover: #374051;
+    --accent: #ff935b;
+    --secondary-text: #aebdd0;
+    --secondary-btns-hover: #b6c8e1;
+    --arrows-lifo: #b6c5d6;
+    --arrows-lifo-hover: #ffffff;
+    --error: #ff9898;
+    --danger: #ff9898;
+    --danger-hover: #4b2831;
+}
+
+[data-theme="dark"] img {
+    filter: brightness(0) invert(88%);
+}
+
+[data-theme="dark"] ::placeholder {
+    color: #a4b2c5;
+}
+
+[data-theme="dark"] textarea, [data-theme="dark"] input {
+    background-color: var(--surface);
+    color: var(--secondary-bg);
+}
+
+[data-theme="dark"] dialog {
+    background-color: var(--surface);
+    color: var(--secondary-bg);
 }
 
 * {
@@ -54,4 +97,34 @@
     width: 19px;
     height: 19px;
     stroke-width: 2;
+}
+
+.date-field {
+    display: block;
+    position: relative;
+}
+
+.date-field span {
+    position: absolute;
+    inset: 3px 32px 3px 8px;
+    background: var(--surface);
+    color: var(--secondary-bg);
+    line-height: 32px;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+
+.date-field:focus-within span {
+    display: none;
+}
+
+.date-field input::-webkit-datetime-edit {
+    opacity: 0;
+}
+
+.date-field input:focus::-webkit-datetime-edit {
+    opacity: 1;
 }

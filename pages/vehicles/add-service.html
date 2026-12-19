@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarLog | Add service record</title>
+    <script src="../components/preferences.js"></script>
     <link rel="stylesheet" href="./add-service.css">
 </head>
 <body>
@@ -22,7 +23,7 @@
             <i data-lucide="chevron-right"></i>
             <a id="details-link">Vehicle details</a>
             <i data-lucide="chevron-right"></i>
-            <strong>Add service record</strong>
+            <strong id="form-title">Add service record</strong>
         </header>
 
         <p id="status" role="status">Loading vehicle…</p>
@@ -68,14 +69,25 @@
                 <div id="parts"></div>
                 <button type="button" id="add-part"><i data-lucide="plus"></i>Add part</button>
                 <div class="totals">
-                    <div>Parts<strong id="subtotal">€0.00</strong></div>
+                    <div>Parts<strong id="subtotal"></strong></div>
                     <label>Labour
                         <span class="measurement">
                             <input id="labour" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0.00">
-                            <span class="unit">€</span>
+                            <span class="unit"></span>
                         </span>
                     </label>
-                    <div class="grand-total">Total<output id="total">€0.00</output></div>
+                    <div class="grand-total">Total<output id="total"></output></div>
+                </div>
+            </section>
+            <section id="follow-up" hidden>
+                <label class="reminder-toggle">
+                    <input id="remind" type="checkbox">
+                    <i data-lucide="bell"></i>Add reminder
+                </label>
+                <div id="reminder-fields" hidden>
+                    <label>Reminder<input id="reminder-title" placeholder="e.g. Change oil"></label>
+                    <label>Due date<input type="date" id="reminder-date"></label>
+                    <label><span id="after-label">After</span><input id="after" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"></label>
                 </div>
             </section>
             <footer>
@@ -91,15 +103,16 @@
             <input aria-label="Quantity" class="quantity" type="number" min="1" value="1">
             <span class="measurement">
                 <input aria-label="Unit price" class="price" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0.00">
-                <span class="unit">€</span>
+                <span class="unit"></span>
             </span>
-            <output class="amount">€0.00</output>
+            <output class="amount"></output>
             <button type="button" class="remove" aria-label="Remove part" title="Remove part">
                 <i data-lucide="trash-2"></i>
             </button>
         </div>
     </template>
     <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../../assets/lucide-icons.js"></script>
     <script src="../components/lifo.js"></script>

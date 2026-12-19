@@ -4,24 +4,76 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarLog | Dashboard</title>
+    <script src="../components/preferences.js"></script>
     <link rel="stylesheet" href="./homepage.css">
 </head>
 <body>
     <aside class="sidebar"></aside>
     <main class="workspace">
-        <div class="page-history">
-            <button class="arrow-back" aria-label="Go back">
-                <i data-lucide="arrow-left"></i>
-            </button>
-            <button class="arrow-forward" aria-label="Go forward">
-                <i data-lucide="arrow-right"></i>
-            </button>
+        <header>
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back"><i data-lucide="arrow-left"></i></button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward"><i data-lucide="arrow-right"></i></button>
+            </div>
+            <h1>Dashboard</h1>
+        </header>
+        <div class="search">
+            <i data-lucide="search"></i>
+            <input id="search" type="search" autocomplete="off" aria-label="Search vehicles" placeholder="Search by plate, VIN, make, model, owner or phone">
         </div>
-        <h1>Dashboard</h1>
+        <section id="results" hidden>
+            <h2><i data-lucide="car-front"></i>Search results</h2>
+            <div id="matches"></div>
+            <p class="muted" id="no-results" hidden>No matching vehicles</p>
+        </section>
+
+        <div id="overview">
+            <div class="stats">
+                <section>
+                    <h2><i data-lucide="car-front"></i>Vehicles</h2>
+                    <strong id="vehicles">–</strong>
+                </section>
+                <section>
+                    <h2><i data-lucide="wrench"></i>Services</h2>
+                    <strong id="services">–</strong>
+                </section>
+                <section title="Service visits this calendar month">
+                    <h2><i data-lucide="calendar-days"></i>This month</h2>
+                    <strong id="month">–</strong>
+                </section>
+            </div>
+            <section class="activity">
+                <div class="section-title">
+                    <h2><i data-lucide="history"></i>Recent activity</h2>
+                    <a id="all" href="../history/history.html">View all</a>
+                </div>
+                <div id="visits"></div>
+                <p class="muted" id="no-visits" hidden>No service records yet</p>
+            </section>
+            <section id="viewed" hidden>
+                <h2><i data-lucide="clock-3"></i>Recently viewed</h2>
+                <div id="recent"></div>
+            </section>
+        </div>
+        <p id="error" role="alert" hidden>Could not load the dashboard.</p>
+
+        <template id="row">
+            <a class="entry">
+                <img alt="">
+                <strong></strong>
+                <span class="plate"></span>
+                <time></time>
+                <i data-lucide="chevron-right"></i>
+            </a>
+        </template>
     </main>
     <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../../assets/lucide-icons.js"></script>
     <script src="../components/lifo.js"></script>
+    <script src="../components/vehicle-types.js"></script>
+    <script src="../components/entry.js"></script>
+    <script src="./homepage.js"></script>
 </body>
 </html>

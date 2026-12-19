@@ -36,7 +36,11 @@ function saveVehicle(db, id, fields) {
     if (id !== null && (!Number.isSafeInteger(id) || id < 1)) return { error: "Invalid vehicle." };
 
     // Preserve spacing and case. Store blank optional fields as NULL.
-    const data = {};
+    const data = {
+        vin: null, engine_code: null, gearbox: null, owner: null, phone: null,
+        engine: null, fuel: null, power: null, drive: null, color: null, generation: null,
+        first_registration: null, gearbox_code: null, gears: null
+    };
     for (const [key, value] of Object.entries(fields)) {
         data[key] = typeof value === "string" && value.trim() ? value : null;
     }
@@ -53,6 +57,10 @@ function saveVehicle(db, id, fields) {
 
     db.exec("BEGIN IMMEDIATE");
     try {
+        if (data.vin && duplicates(db, id, data.vin, null).vin) {
+            db.exec("ROLLBACK");
+            return { error: "This VIN already belongs to another vehicle." };
+        }
         const identity = [data.vin, data.registration_plate, data.make, data.model,
             data.manufacture_year, data.engine_code, data.silhouette, data.gearbox];
 
@@ -97,4 +105,17 @@ function saveVehicle(db, id, fields) {
     }
 }
 
-module.exports = { saveVehicle };
+function duplicates(db, id, vin, plate) {
+    const normalize = value => (value || "").replace(/\s/g, "").toUpperCase();
+    const vinKey = normalize(vin);
+    const plateKey = normalize(plate);
+    const result = { vin: false, plate: false };
+    const rows = db.prepare("SELECT vin, registration_plate FROM vehicles WHERE id IS NOT ?");
+    for (const row of rows.iterate(id)) {
+        if (vinKey && normalize(row.vin) === vinKey) result.vin = true;
+        if (plateKey && normalize(row.registration_plate) === plateKey) result.plate = true;
+    }
+    return result;
+}
+
+module.exports = { saveVehicle, duplicates };

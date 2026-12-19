@@ -56,14 +56,14 @@ for (const [group, types] of Object.entries(vehicleGroups)) {
 function fillVehicleTypes(select, includeGroups = false) {
     for (const [group, types] of Object.entries(vehicleGroups)) {
         const section = document.createElement("optgroup");
-        section.label = group;
+        section.label = t(group);
         if (includeGroups) {
-            const all = new Option("All " + group.toLowerCase(), group);
+            const all = new Option(t("All " + group.toLowerCase()), group);
             all.className = "group-option";
             section.append(all);
         }
         for (const [label, images] of Object.entries(types)) {
-            section.append(new Option(label, images[0]));
+            section.append(new Option(t(label), images[0]));
         }
         select.append(section);
     }
@@ -81,6 +81,6 @@ function showSilhouette(image, key) {
 
     const imageURL = new URL(fileName, silhouetteFolder);   
     image.src = imageURL.href;
-    image.alt = info?.label || "Vehicle";
+    image.alt = t(info?.label || "Vehicle");
     image.title = image.alt;
 }

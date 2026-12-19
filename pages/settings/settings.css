@@ -1,0 +1,155 @@
+@import url("../components/workspace.css");
+
+#shortcut {
+    width: fit-content;
+    cursor: grab;
+    color: var(--muted);
+    user-select: none;
+}
+
+#shortcut svg {
+    vertical-align: middle;
+    color: var(--accent);
+}
+
+#shortcut:hover {
+    color: var(--accent);
+}
+
+.general, .backups {
+    display: grid;
+    gap: 16px;
+    align-items: end;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 18px;
+}
+
+.backups {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: center;
+}
+
+label {
+    color: var(--muted);
+}
+
+select {
+    display: block;
+    margin-top: 7px;
+    height: 39px;
+    width: 100%;
+    padding: 0 9px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--secondary-bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+}
+
+#last {
+    display: block;
+    margin-top: 8px;
+}
+
+section button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 8px 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-weight: bold;
+}
+
+section button:hover {
+    border-color: var(--accent);
+}
+
+#export {
+    background: var(--primary-btns);
+    color: white;
+    border: none;
+    align-self: end;
+}
+
+#export svg {
+    color: white;
+    width: 17px;
+}
+
+#export:hover {
+    background: var(--primary-btns-hover);
+}
+
+#folder {
+    border: 0;
+    background: none;
+    padding: 0;
+    text-align: left;
+    margin-top: 12px;
+    color: var(--muted);
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
+#folder:hover {
+    text-decoration: underline;
+}
+
+p {
+    margin: 10px 0 0;
+}
+
+#drop {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    border: 1px dashed var(--secondary-text);
+    border-radius: 9px;
+    margin-top: 20px;
+}
+
+#drop svg {
+    width: 25px;
+    height: 25px;
+}
+
+#drop strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+#choose {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.dragging {
+    background: var(--hover);
+}
+
+.error, #failure {
+    color: var(--error);
+}
+
+@media (max-width: 930px) {
+    .general {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .backups {
+        gap: 10px;
+    }
+
+    #export {
+        padding: 8px;
+    }
+
+    #export svg {
+        display: none;
+    }
+}

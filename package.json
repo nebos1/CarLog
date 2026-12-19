@@ -1,18 +1,99 @@
 {
   "name": "carlog",
+  "desktopName": "carlog.desktop",
   "version": "1.0.0",
-  "description": "car owner app for managing everything in your business",
+  "description": "Offline vehicle records, service history and reminders for small workshops",
+  "homepage": "https://github.com/nebos1/CarLog",
   "main": "electron/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "electron scripts/test.js",
+    "build:icons": "node scripts/build-icons.js",
+    "dist:win": "npm run build:icons && electron-builder --win --publish never",
+    "dist:mac": "npm run build:icons && electron-builder --mac --publish never",
+    "dist:linux": "npm run build:icons && electron-builder --linux --publish never"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "nebos1",
+  "license": "MIT",
   "type": "commonjs",
-  "dependencies": {
-    "electron": "^45.4.1",
-    "lucide": "^1.77.0"
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "lucide": "^1.77.0",
+    "png2icons": "^2.0.1"
+  },
+  "build": {
+    "appId": "com.carlog.app",
+    "productName": "CarLog",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "assets/icons"
+    },
+    "files": [
+      "electron/**/*",
+      "pages/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE",
+      "!assets/img-readme/**/*"
+    ],
+    "win": {
+      "artifactName": "CarLog-Windows-x64.exe",
+      "icon": "assets/icons/carlog.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CarLog"
+    },
+    "mac": {
+      "artifactName": "CarLog-macOS-${arch}.dmg",
+      "icon": "assets/icons/carlog.icns",
+      "category": "public.app-category.business",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "syncDesktopName": true,
+      "artifactName": "CarLog-Linux-x64.${ext}",
+      "maintainer": "nebos1 <nebos1@users.noreply.github.com>",
+      "icon": "assets/logo.png",
+      "category": "Utility",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
   }
 }

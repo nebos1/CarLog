@@ -29,14 +29,6 @@ body {
     color: var(--primary-text);
 }
 
-.nav-heading {
-    margin: 0 16px 10px;
-    font-size: 11px;
-    font-weight: bold;
-    color: #97a6b8;
-    letter-spacing: 1px;
-}
-
 .nav-item {
     height: 42px;
     margin-bottom: 3px;
@@ -54,6 +46,16 @@ body {
     width: 20px;
     height: 20px;
     stroke-width: 1.8;
+    flex-shrink: 0;
+}
+
+#due-count {
+    margin-left: auto;
+    font-size: 12px;
+    color: white;
+    background: var(--primary-btns);
+    border-radius: 12px;
+    padding: 3px 6px;
 }
 
 .current-page {
@@ -62,6 +64,119 @@ body {
 }
 
 .sidebar a:hover {
+    background: var(--primary-btns-hover);
+}
+
+#reminder-popup {
+    width: 510px;
+    max-width: 95vw;
+    border: 0;
+    border-radius: 12px;
+    padding: 22px;
+    background: var(--surface);
+    color: var(--secondary-bg);
+    box-shadow: 0 16px 48px rgb(17 24 39 / 18%);
+}
+
+#reminder-popup::backdrop {
+    background: rgb(17 24 39 / 42%);
+}
+
+.popup-heading,
+.popup-actions,
+#popup-date {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.popup-heading {
+    justify-content: space-between;
+}
+
+.popup-heading svg {
+    width: 21px;
+    color: var(--accent);
+}
+
+.popup-info {
+    margin: 18px 0;
+    padding: 16px;
+    overflow-wrap: anywhere;
+    background: var(--inset);
+    border-radius: 8px;
+}
+
+#popup-title {
+    display: block;
+    max-height: 25vh;
+    overflow: auto;
+    font-size: 18px;
+    line-height: 1.35;
+}
+
+#popup-vehicle {
+    max-height: 12vh;
+    margin: 6px 0 14px;
+    overflow: auto;
+    color: var(--muted);
+}
+
+#popup-date {
+    gap: 7px;
+    color: var(--accent);
+    font-weight: bold;
+}
+
+#popup-date svg {
+    width: 16px;
+    height: 16px;
+}
+
+#popup-error {
+    color: var(--error);
+}
+
+.popup-actions {
+    flex-wrap: wrap;
+}
+
+.popup-actions button {
+    height: 39px;
+    padding: 0 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    font-weight: bold;
+}
+
+#popup-open {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: auto;
+    padding: 0 5px;
+    border: 0;
+    color: var(--accent);
+}
+
+#popup-open svg {
+    width: 17px;
+    height: 17px;
+}
+
+.popup-actions button:hover {
+    background: var(--hover);
+}
+
+#popup-ok {
+    min-width: 72px;
+    border: 0;
+    background: var(--primary-btns);
+    color: var(--primary-text);
+}
+
+#popup-ok:hover {
     background: var(--primary-btns-hover);
 }
 
@@ -75,8 +190,22 @@ body {
     }
 
     .nav-item {
-        padding: 0 10px;
-        gap: 9px;
-        font-size: 15px;
+        padding: 0 8px;
+        gap: 7px;
+        font-size: 14px;
+    }
+
+    .nav-item span {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 560px) {
+    .popup-actions button {
+        flex: 1 1 auto;
+    }
+
+    #popup-open {
+        margin-right: 0;
     }
 }

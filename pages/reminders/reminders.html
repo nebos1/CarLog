@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog | Reminders</title>
+    <script src="../components/preferences.js"></script>
+    <link rel="stylesheet" href="./reminders.css">
+</head>
+<body>
+    <aside class="sidebar"></aside>
+    <main class="workspace">
+        <header>
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back"><i data-lucide="arrow-left"></i></button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward"><i data-lucide="arrow-right"></i></button>
+            </div>
+            <h1>Reminders</h1>
+        </header>
+        <section>
+            <div class="toolbar">
+                <select id="vehicles" aria-label="Vehicles"><option value="">All vehicles</option></select>
+                <select id="filter" aria-label="Status">
+                    <option value="active">Active</option>
+                    <option value="due">Due</option>
+                    <option value="done">Completed</option>
+                </select>
+                <button class="primary" id="new"><i data-lucide="plus"></i>Add reminder</button>
+            </div>
+            <p class="muted">Based on today's date and the last saved meter reading.</p>
+            <div id="list"></div>
+            <p id="empty" class="muted" hidden>No reminders</p>
+            <p id="error" role="alert" hidden>Could not load reminders. Restart CarLog.</p>
+        </section>
+
+        <dialog id="editor" aria-labelledby="heading">
+            <form id="form">
+                <h2 id="heading">Add reminder</h2>
+                <label>Vehicle<select id="vehicle" required><option value="">Select vehicle</option></select></label>
+                <label>Reminder<input id="title" placeholder="e.g. Change oil" required></label>
+                <label>Due date<input type="date" id="date"></label>
+                <label class="popup-option" id="popup-option" hidden>
+                    <input type="checkbox" id="popup-enabled">Show on Dashboard at startup
+                </label>
+                <label><span id="target-label">Due at</span><input id="target" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?"></label>
+                <div id="reading" class="muted"></div>
+                <p class="muted">Date and reading are optional. The first limit reached makes the reminder due.</p>
+                <div class="buttons">
+                    <button id="cancel" type="button">Cancel</button>
+                    <button class="primary" id="save">Save</button>
+                </div>
+                <p id="invalid" role="alert" hidden>Check the reminder details.</p>
+            </form>
+        </dialog>
+        <dialog id="remove" aria-labelledby="delete-title">
+            <h2 id="delete-title">Delete reminder?</h2>
+            <p id="remove-name"></p>
+            <form method="dialog" class="buttons">
+                <button value="cancel" autofocus>Cancel</button>
+                <button class="danger" value="delete">Delete</button>
+            </form>
+        </dialog>
+        <template id="reminder">
+            <article>
+                <div class="info">
+                    <a></a>
+                    <strong></strong>
+                    <span class="muted"></span>
+                </div>
+                <span class="due" hidden>Due</span>
+                <button class="complete"></button>
+                <button class="edit" title="Edit reminder" aria-label="Edit reminder"><i data-lucide="pencil"></i></button>
+                <button class="danger" title="Delete reminder" aria-label="Delete reminder"><i data-lucide="trash-2"></i></button>
+            </article>
+        </template>
+    </main>
+    <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo.js"></script>
+    <script src="../vehicles/mileage.js"></script>
+    <script src="./reminders.js"></script>
+</body>
+</html>

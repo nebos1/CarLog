@@ -4,23 +4,96 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarLog | Settings</title>
-    <link rel="stylesheet" href="../components/navbar/navbar.css">
+    <script src="../components/preferences.js"></script>
+    <link rel="stylesheet" href="./settings.css">
 </head>
 <body>
     <aside class="sidebar"></aside>
-    <main class="blank-page">
-        <div class="page-history">
-            <button class="arrow-back" aria-label="Go back" title="Go back">
-                <i data-lucide="arrow-left"></i>
-            </button>
-            <button class="arrow-forward" aria-label="Go forward" title="Go forward">
-                <i data-lucide="arrow-right"></i>
-            </button>
-        </div>
+    <main class="workspace">
+        <header>
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back"><i data-lucide="arrow-left"></i></button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward"><i data-lucide="arrow-right"></i></button>
+            </div>
+            <h1>Settings</h1>
+        </header>
+        <section>
+            <h2><i data-lucide="sliders-horizontal"></i>General</h2>
+            <div class="general">
+                <label>Language
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="bg">Български</option>
+                    </select>
+                </label>
+                <label>Theme
+                    <select id="theme">
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </label>
+                <label>Distance
+                    <select id="distance">
+                        <option value="km">Kilometres (km)</option>
+                        <option value="mi">Miles (mi)</option>
+                    </select>
+                </label>
+                <label>Currency
+                    <select id="currency">
+                        <option value="EUR">EUR (€)</option>
+                        <option value="USD">USD ($)</option>
+                    </select>
+                </label>
+                <label>Date format
+                    <select id="date_format"></select>
+                </label>
+            </div>
+            <p class="muted" id="exchange-rate"></p>
+            <div id="shortcut" draggable="true" hidden>
+                <i data-lucide="grip-vertical"></i><span>Drag to desktop to create a shortcut</span>
+            </div>
+        </section>
+        <section>
+            <h2><i data-lucide="database-backup"></i>Data &amp; backup</h2>
+            <p class="muted">Changes are saved to this computer. Export a single file with all vehicles, visits and settings.</p>
+            <div class="backups">
+                <label>Automatic backup
+                    <select id="frequency">
+                        <option value="off">Off</option>
+                        <option value="day">Daily</option>
+                        <option value="week">Weekly</option>
+                        <option value="month">Monthly</option>
+                        <option value="quarter">Every 3 months</option>
+                        <option value="half">Every 6 months</option>
+                        <option value="year">Yearly</option>
+                    </select>
+                </label>
+                <div>
+                    <span class="muted">Last backup</span>
+                    <strong id="last"></strong>
+                </div>
+                <button id="export"><i data-lucide="download"></i>Export backup</button>
+            </div>
+            <p id="failure" role="alert" hidden>Automatic backup failed. Check free space and folder permissions.</p>
+            <button id="folder"><i data-lucide="folder-open"></i><span id="path"></span></button>
+            <p class="muted">CarLog replaces one automatic backup while open or at the next start.</p>
+            <div id="drop">
+                <i data-lucide="file-up"></i>
+                <div>
+                    <strong>Restore backup</strong>
+                    <div class="muted">Drop a CarLog .db file here or choose a file.</div>
+                </div>
+                <button id="choose">Choose file</button>
+                <input type="file" id="file" accept=".db" hidden>
+            </div>
+            <p id="message" role="status" hidden></p>
+        </section>
     </main>
     <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../../assets/lucide-icons.js"></script>
     <script src="../components/lifo.js"></script>
+    <script src="./settings.js"></script>
 </body>
 </html>

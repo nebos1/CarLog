@@ -118,7 +118,7 @@ button {
 }
 
 .has-options svg {
-    color: var(--primary-btns);
+    color: var(--accent);
 }
 
 #vehicle-options-panel {
@@ -166,7 +166,7 @@ option {
 #reset-options {
     width: 100%;
     height: 32px;
-    color: var(--primary-btns);
+    color: var(--accent);
     font-weight: 600;
     border: none;
 }
@@ -261,7 +261,7 @@ h2 {
 }
 
 .mileage-flag {
-    color: var(--primary-btns);
+    color: var(--accent);
     pointer-events: auto;
 }
 
@@ -321,8 +321,8 @@ h2 {
 
 .plate {
     display: inline-block;
-    background: #f2f3f5;
-    color: var(--secondary-btns);
+    background: var(--inset);
+    color: var(--secondary-bg);
     border-radius: 5px;
     padding: 3px 9px;
     font-weight: bold;
@@ -334,7 +334,7 @@ h2 {
     width: 132px;
     max-width: 44%;
     flex-shrink: 0;
-    color: #475569;
+    color: var(--muted);
     text-align: center;
     font-family: Consolas, monospace;
     font-size: 12px;
@@ -358,7 +358,7 @@ h2 {
     align-items: center;
     margin-bottom: 15px;
     padding-top: 12px;
-    color: #475569;
+    color: var(--muted);
 }
 
 .spec {
@@ -394,7 +394,7 @@ h2 {
 }
 
 .spec svg {
-    color: var(--primary-btns);
+    color: var(--accent);
 }
 
 footer {
@@ -409,7 +409,7 @@ footer {
 
 footer svg {
     flex-shrink: 0;
-    color: var(--primary-btns);
+    color: var(--accent);
     width: 21px;
     height: 21px;
 }

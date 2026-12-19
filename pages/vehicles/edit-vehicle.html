@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CarLog | Edit vehicle</title>
+    <script src="../components/preferences.js"></script>
     <link rel="stylesheet" href="./edit-vehicle.css">
 </head>
 <body>
@@ -38,7 +39,9 @@
             <section id="owner-section">
                 <h2><i data-lucide="contact"></i>Vehicle and owner</h2>
                 <div class="owner-fields">
-                    <label>Registration plate <b>*</b><input name="registration_plate" required></label>
+                    <label>Registration plate <b>*</b><input name="registration_plate" required>
+                        <span class="duplicate" id="plate-warning" role="status" hidden>This plate is already used by another vehicle.</span>
+                    </label>
                     <label>Owner<small>Recommended</small><input name="owner"></label>
                     <label>Phone<small>Recommended</small><input name="phone" type="tel"></label>
                 </div>
@@ -93,7 +96,9 @@
                     <label>Model <b>*</b><input name="model" required></label>
                     <label>Generation<small>Recommended</small><input name="generation" placeholder="e.g. B7 or B8"></label>
                     <label>Year <b>*</b><input name="manufacture_year" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" required></label>
-                    <label>VIN<small>Recommended</small><input name="vin"></label>
+                    <label>VIN<small>Recommended</small><input name="vin">
+                        <span class="duplicate" id="vin-warning" role="status" hidden>This VIN already belongs to another vehicle.</span>
+                    </label>
                     <label>First registration<input id="first-registration" name="first_registration" type="date"></label>
                     <label>Body type <b>*</b><select id="type" required><option value="">Select type</option></select></label>
                     <label>Color<input name="color"></label>
@@ -150,6 +155,13 @@
                 </div>
             </section>
 
+            <section id="delete-section" hidden>
+                <button type="button" id="delete-vehicle" aria-haspopup="dialog">
+                    <i data-lucide="trash-2"></i>Delete vehicle
+                </button>
+                <span>Permanently removes this vehicle and its service history.</span>
+            </section>
+
             <footer>
                 <div class="footer-info">
                     <div class="field-guide"><b>*</b> Required<br>Unmarked fields are optional.</div>
@@ -160,7 +172,27 @@
             </footer>
         </form>
     </main>
+
+    <dialog id="delete-vehicle-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+        <h2 id="delete-title"><i data-lucide="trash-2"></i>Delete vehicle?</h2>
+        <div class="delete-summary">
+            <div>
+                <strong id="delete-name"></strong>
+                <span id="delete-plate"></span>
+                <span id="delete-vin"></span>
+            </div>
+            <img id="delete-image" alt="">
+        </div>
+        <p id="delete-description"></p>
+        <p id="delete-error" role="alert" hidden></p>
+        <div class="delete-actions">
+            <button type="button" id="cancel-delete" autofocus>Cancel</button>
+            <button type="button" id="confirm-delete" disabled>Delete vehicle</button>
+        </div>
+    </dialog>
+
     <script src="../components/navbar/navbar.js"></script>
+    <script src="../components/reminder-notice.js"></script>
     <script src="../../assets/vendor/lucide.min.js"></script>
     <script src="../../assets/lucide-icons.js"></script>
     <script src="../components/lifo.js"></script>

@@ -14,11 +14,22 @@ CREATE TABLE IF NOT EXISTS vehicle_reports (
     id INTEGER PRIMARY KEY,
     vehicle_id INTEGER NOT NULL REFERENCES vehicles(id),
     visit_date TEXT NOT NULL,
-    summary TEXT NOT NULL
+    summary TEXT NOT NULL,
+    revision TEXT
 ) STRICT;
 
 CREATE INDEX IF NOT EXISTS reports_by_vehicle_date
 ON vehicle_reports(vehicle_id, visit_date DESC, id DESC);
+
+-- Restore the pre-service meter when the final visit is removed.
+CREATE TABLE IF NOT EXISTS initial_meter (
+    vehicle_id INTEGER PRIMARY KEY REFERENCES vehicles(id) ON DELETE CASCADE,
+    reading REAL,
+    unit TEXT,
+    status TEXT,
+    actual REAL,
+    estimated INTEGER NOT NULL
+) STRICT;
 
 CREATE TABLE IF NOT EXISTS vehicle_details (
     vehicle_id INTEGER PRIMARY KEY REFERENCES vehicles(id) ON DELETE CASCADE,
