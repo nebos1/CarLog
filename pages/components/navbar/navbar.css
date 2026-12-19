@@ -1,1 +1,82 @@
 @import url("../../root.css");
+
+body {
+    margin: 0;
+    padding-left: 200px;
+    font-family: Arial, sans-serif;
+}
+
+.blank-page {
+    padding: 18px 20px;
+}
+
+.blank-page .page-history {
+    position: static;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px 10px 12px;
+    background: var(--secondary-btns);
+    color: var(--primary-text);
+}
+
+.nav-heading {
+    margin: 0 16px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #97a6b8;
+    letter-spacing: 1px;
+}
+
+.nav-item {
+    height: 42px;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 6px;
+    padding: 0 16px;
+    color: var(--primary-text);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+}
+
+.current-page {
+    background: #2b3a4d;
+    color: white;
+}
+
+.sidebar a:hover {
+    background: var(--primary-btns-hover);
+}
+
+@media (max-width: 975px) {
+    body {
+        padding-left: 166px;
+    }
+
+    .sidebar {
+        width: 166px;
+    }
+
+    .nav-item {
+        padding: 0 10px;
+        gap: 9px;
+        font-size: 15px;
+    }
+}

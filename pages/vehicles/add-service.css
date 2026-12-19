@@ -1,0 +1,175 @@
+@import url("./edit-vehicle.css");
+
+#vin {
+    margin-left: 8px;
+    color: #475569;
+    font-family: Consolas, monospace;
+}
+
+.visit-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 14px;
+}
+
+#date {
+    cursor: pointer;
+}
+
+#previous {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.notes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+textarea {
+    display: block;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--secondary-bg);
+    width: 100%;
+    min-height: 90px;
+    padding: 9px 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #d6dde5;
+    resize: vertical;
+}
+
+.part-grid {
+    display: grid;
+    grid-template-columns: 1fr 78px 150px 120px 34px;
+    align-items: center;
+    gap: 12px;
+}
+
+.headings {
+    font-size: 13px;
+    color: #475569;
+}
+
+.part-row {
+    margin-top: 8px;
+}
+
+.part-row input, #labour {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.amount {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+output {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+.remove, #add-part {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.remove {
+    height: 34px;
+    color: var(--secondary-text);
+}
+
+.remove:hover {
+    color: var(--error);
+    background: #fef2f2;
+}
+
+.remove svg, #add-part svg {
+    width: 17px;
+    height: 17px;
+}
+
+#add-part {
+    margin-top: 10px;
+    padding: 7px 0;
+    gap: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--primary-btns);
+}
+
+#add-part:hover {
+    color: var(--primary-btns-hover);
+    text-decoration: underline;
+}
+
+.totals {
+    width: 290px;
+    margin: -32px 46px 0 auto;
+    color: #475569;
+}
+
+.totals div, .totals label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 30px;
+    font-size: 14px;
+}
+
+.totals strong {
+    color: var(--secondary-bg);
+}
+
+#labour {
+    width: 132px;
+    text-align: right;
+    padding-right: 28px;
+}
+
+.totals label {
+    margin: 7px 0 12px;
+}
+
+.totals .grand-total {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--secondary-bg);
+}
+
+#meter-note {
+    font-size: 13px;
+    color: var(--primary-btns);
+    margin: 6px 0 0;
+}
+
+
+@media (max-width: 1080px) {
+    .visit-fields {
+        grid-template-columns: 155px 146px 1fr;
+        gap: 10px;
+    }
+
+    .part-grid {
+        grid-template-columns: 1fr 62px 112px 86px 34px;
+        gap: 8px;
+    }
+
+    .totals {
+        margin-right: 42px;
+    }
+}

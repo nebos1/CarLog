@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog | Add service record</title>
+    <link rel="stylesheet" href="./add-service.css">
+</head>
+<body>
+    <aside class="sidebar"></aside>
+    <main>
+        <header>
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+            <a href="./vehicles.html">Vehicles</a>
+            <i data-lucide="chevron-right"></i>
+            <a id="details-link">Vehicle details</a>
+            <i data-lucide="chevron-right"></i>
+            <strong>Add service record</strong>
+        </header>
+
+        <p id="status" role="status">Loading vehicle…</p>
+        <form id="service-form" autocomplete="off" hidden>
+            <div class="summary">
+                <div>
+                    <h1 id="name"></h1>
+                    <span id="plate"></span>
+                    <span id="vin"></span>
+                </div>
+                <img id="image" alt="">
+            </div>
+
+            <section>
+                <h2><i data-lucide="wrench"></i>Service details</h2>
+                <div class="visit-fields">
+                    <label>Service date <b>*</b><input type="date" id="date" required></label>
+                    <label><span id="meter-label">Odometer</span> <b>*</b>
+                        <span class="measurement">
+                            <input id="meter" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="New reading" required>
+                            <span class="unit" id="unit">km</span>
+                        </span>
+                    </label>
+                    <label>Summary <b>*</b><input id="summary" placeholder="e.g. Oil and filters changed" required></label>
+                </div>
+                <p id="previous" hidden></p>
+                <p id="meter-note" role="status" hidden></p>
+                <div class="notes">
+                    <label>Customer complaint
+                        <textarea id="complaint" placeholder="What did the customer report?"></textarea>
+                    </label>
+                    <label>Work performed
+                        <textarea id="work" placeholder="What was checked, repaired or replaced?"></textarea>
+                    </label>
+                </div>
+            </section>
+
+            <section>
+                <h2><i data-lucide="receipt"></i>Parts and labour</h2>
+                <div class="part-grid headings">
+                    <span>Part</span><span>Qty</span><span>Unit price</span><span class="amount">Amount</span>
+                </div>
+                <div id="parts"></div>
+                <button type="button" id="add-part"><i data-lucide="plus"></i>Add part</button>
+                <div class="totals">
+                    <div>Parts<strong id="subtotal">€0.00</strong></div>
+                    <label>Labour
+                        <span class="measurement">
+                            <input id="labour" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0.00">
+                            <span class="unit">€</span>
+                        </span>
+                    </label>
+                    <div class="grand-total">Total<output id="total">€0.00</output></div>
+                </div>
+            </section>
+            <footer>
+                <span id="save-message" role="status"></span>
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" id="save" disabled>Save record</button>
+            </footer>
+        </form>
+    </main>
+    <template id="part-template">
+        <div class="part-grid part-row">
+            <input aria-label="Part name" class="part-name" placeholder="e.g. Oil filter">
+            <input aria-label="Quantity" class="quantity" type="number" min="1" value="1">
+            <span class="measurement">
+                <input aria-label="Unit price" class="price" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0.00">
+                <span class="unit">€</span>
+            </span>
+            <output class="amount">€0.00</output>
+            <button type="button" class="remove" aria-label="Remove part" title="Remove part">
+                <i data-lucide="trash-2"></i>
+            </button>
+        </div>
+    </template>
+    <script src="../components/navbar/navbar.js"></script>
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo.js"></script>
+    <script src="../components/vehicle-types.js"></script>
+    <script src="./mileage.js"></script>
+    <script src="./add-service.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog | Vehicles</title>
+    <link rel="stylesheet" href="./vehicles.css">
+</head>
+<body>
+    <aside class="sidebar"></aside>
+    <main class="vehicles-page">
+        <header class="vehicle-toolbar">
+
+            <div class="vehicle-heading">
+                <div class="page-history">
+                    <button class="arrow-back" type="button" aria-label="Go back" title="Go back">
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                    <button class="arrow-forward" type="button" aria-label="Go forward" title="Go forward">
+                        <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+
+                <h1>Vehicles <span id="vehicle-count"></span></h1>
+            </div>
+            <div class="vehicle-tools">
+                <label class="vehicle-search">
+                    <i class="small-icon" data-lucide="search"></i>
+                    <input class="control" id="vehicle-search" type="search" aria-label="Search vehicles"
+                           placeholder="Search vehicles">
+                </label>
+
+                <div class="vehicle-options">
+                    <button class="control" id="options-toggle" type="button" aria-expanded="false" aria-controls="vehicle-options-panel">
+                        <i class="small-icon" data-lucide="sliders-horizontal"></i>Filter &amp; sort
+                    </button>
+
+                    <div id="vehicle-options-panel" hidden>
+
+                        <label>Vehicle type
+                            <select class="control" id="type-filter">
+                                <option value="all">All vehicle types</option>
+                            </select>
+                        </label>
+
+                        <label>Gearbox
+                            <select class="control" id="gearbox-filter">
+                                <option value="all">All gearboxes</option>
+                                <option>Manual</option>
+                                <option value="Semi-automatic">Semi-auto</option>
+                                <option>Automatic</option>
+                            </select>
+                        </label>
+
+                        <label>Sort by
+                            <select class="control" id="vehicle-sort">
+                                <option value="default">Default</option>
+                                <option value="visit_date">Last visit</option>
+                                <option value="make">Make</option>
+                                <option value="model">Model</option>
+                                <option value="registration_plate">Registration plate</option>
+                                <option value="vin">VIN</option>
+                            </select>
+                        </label>
+
+                        <label>Order
+                            <select class="control" id="sort-order"></select>
+                        </label>
+
+                        <button class="control" id="reset-options" type="button">Reset filters and sort</button>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+        <section class="vehicle-grid" aria-label="Vehicles"></section>
+        <p id="vehicle-empty-state" role="status" hidden></p>
+
+        <template id="vehicle-card-template">
+            <article class="vehicle-card">
+                <div class="vehicle-identity">
+                    <div class="vehicle-name">
+                        <h2 class="two-lines"><a class="vehicle-link" data-field="name"></a></h2>
+                        <div class="plate-line">
+                            <span class="plate single-line" data-field="registration-plate"></span>
+                            <a class="mileage-flag" hidden>
+                                <i data-lucide="triangle-alert" aria-hidden="true"></i>
+                                <span class="mileage-tip">
+                                    <strong class="flag-title"></strong>
+                                    <span><span class="meter-label">Odometer</span> <b class="flag-reading"></b></span>
+                                    <span><span class="actual-label"></span> <b class="flag-actual"></b></span>
+                                    <span class="difference-line">Difference <b class="flag-difference"></b></span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="vehicle-profile">
+                        <span class="vin single-line" data-field="vin" title="VIN"></span>
+                        <img class="silhouette" width="132" height="66" alt="">
+                    </div>
+                </div>
+
+                <div class="specs">
+                    <span class="spec year" title="Year manufactured">
+                        <i class="small-icon" data-lucide="calendar-days"></i>
+                        <span data-field="year"></span>
+                    </span>
+                    <span class="spec engine" title="Engine code">
+                        <i class="small-icon" data-lucide="engine" aria-hidden="true"></i>
+                        <span class="single-line" data-field="engine"></span>
+                    </span>
+                    <span class="spec gearbox" title="Gearbox">
+                        <i class="small-icon" data-lucide="gearbox" aria-hidden="true"></i>
+                        <span data-field="gearbox"></span>
+                    </span>
+                </div>
+
+                <footer>
+                    <i data-lucide="wrench"></i>
+                    <div class="inspection-details">
+                        <div class="inspection-heading">
+                            <span>Last inspection</span>
+                            <time></time>
+                        </div>
+                        <p class="two-lines"></p>
+                    </div>
+                </footer>
+
+            </article>
+        </template>
+
+    </main>
+    <script src="../components/navbar/navbar.js"></script>
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo.js"></script>
+    <script src="../components/vehicle-types.js"></script>
+    <script src="./mileage.js"></script>
+    <script src="./vehicles.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog | Vehicle details</title>
+    <link rel="stylesheet" href="./vehicle-details.css">
+</head>
+<body>
+    <aside class="sidebar"></aside>
+    <main class="profile-page">
+        <header class="profile-header">
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+            <a href="./vehicles.html">Vehicles</a>
+            <i data-lucide="chevron-right"></i>
+            <strong>Vehicle details</strong>
+        </header>
+
+        <p id="status" role="status">Loading vehicle…</p>
+        <section class="profile" id="profile" hidden>
+            <a id="edit-vehicle" title="Edit vehicle" aria-label="Edit vehicle">
+                <i data-lucide="pencil" aria-hidden="true"></i>
+            </a>
+            <div class="profile-top">
+                <div class="identity">
+                    <h1 id="name"></h1>
+                    <div class="registration">
+                        <span id="plate"></span>
+                        <span id="vin"></span>
+                        <span id="mileage-status" hidden>
+                            <i data-lucide="triangle-alert" aria-hidden="true"></i>
+                            <span id="mileage-label"></span>
+                        </span>
+                    </div>
+                    <div class="contact" id="contact">
+                        <span id="owner-line"><i data-lucide="user-round"></i><span id="owner"></span></span>
+                        <span id="phone-line"><i data-lucide="phone"></i><span id="phone"></span></span>
+                    </div>
+                </div>
+                <div class="picture">
+                    <img id="image" alt="">
+                    <strong id="reading"></strong>
+                    <span id="actual-reading" hidden></span>
+                </div>
+            </div>
+            <div class="technical">
+                <div>
+                    <span><i data-lucide="calendar-days" aria-hidden="true"></i>Year</span>
+                    <strong id="year"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="car" aria-hidden="true"></i>Body type</span>
+                    <strong id="type"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="engine" aria-hidden="true"></i>Engine</span>
+                    <strong id="engine"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="gearbox" aria-hidden="true"></i>Gearbox</span>
+                    <strong id="gearbox"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="fuel" aria-hidden="true"></i>Fuel</span>
+                    <strong id="fuel"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="gauge" aria-hidden="true"></i>Power</span>
+                    <strong id="power"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="git-fork" aria-hidden="true"></i>Drive</span>
+                    <strong id="drive"></strong>
+                </div>
+                <div>
+                    <span><i data-lucide="palette" aria-hidden="true"></i>Color</span>
+                    <strong id="color"></strong>
+                </div>
+                <div hidden>
+                    <span><i data-lucide="calendar-days"></i>First registration</span>
+                    <strong id="first_registration"></strong>
+                </div>
+                <div hidden>
+                    <span><i data-lucide="car"></i>Generation</span>
+                    <strong id="generation"></strong>
+                </div>
+                <div hidden>
+                    <span><i data-lucide="gearbox"></i>Gearbox code</span>
+                    <strong id="gearbox_code"></strong>
+                </div>
+                <div hidden>
+                    <span><i data-lucide="settings"></i>Number of gears</span>
+                    <strong id="gears"></strong>
+                </div>
+            </div>
+        </section>
+
+        <div class="history-heading" id="history-heading" hidden>
+            <h2>Service history <span id="total"></span></h2>
+            <a id="add-service"><i data-lucide="plus"></i>Add service record</a>
+            <div class="history-controls" id="controls">
+                <label class="search">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="query" placeholder="Search history" aria-label="Search history">
+                </label>
+                <select id="years" aria-label="Filter by year">
+                    <option value="">All years</option>
+                </select>
+            </div>
+        </div>
+        <section id="visits"></section>
+        <div id="empty" hidden>
+            <i data-lucide="clipboard-list"></i>
+            <p id="empty-message"></p>
+        </div>
+    </main>
+
+    <template id="visit-template">
+        <details class="visit">
+            <summary>
+                <time></time>
+                <strong class="repair"></strong>
+                <span class="distance">
+                    <span class="visit-reading"></span>
+                    <span class="visit-actual" hidden></span>
+                </span>
+                <strong class="price"></strong>
+                <i data-lucide="chevron-down"></i>
+            </summary>
+            <div class="report">
+                <div class="description">
+                    <div class="complaint"><h3>Customer complaint</h3><p></p></div>
+                    <div class="work"><h3>Work performed</h3><p></p></div>
+                </div>
+                <div class="costs">
+                    <div class="part-line"><span class="part"></span><span class="part-price"></span></div>
+                    <div class="labour-line"><span>Labour</span><span class="labour"></span></div>
+                    <div class="sum"><strong>Total</strong><strong class="cost"></strong></div>
+                </div>
+            </div>
+        </details>
+    </template>
+    <script src="../components/navbar/navbar.js"></script>
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo.js"></script>
+    <script src="../components/vehicle-types.js"></script>
+    <script src="./mileage.js"></script>
+    <script src="./vehicle-details.js"></script>
+</body>
+</html>

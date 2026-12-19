@@ -1,108 +1,23 @@
-@import url("../root.css");
+@import url("../components/navbar/navbar.css");
 
 body {
-    margin: 0;
-    height: 100vh;
-    display: flex;
     background: var(--main-bg);
     color: var(--secondary-bg);
     font-family: Arial, sans-serif;
 }
 
-.sidebar {
-    width: clamp(200px, 22vw, 240px);
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--secondary-btns);
-    color: var(--primary-text);
-}
-
-.sidebar-nav {
-    flex: 1;
-}
-
-.nav-section {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    padding: 12px 10px 4px;
-}
-
-.management-section-all {
-    margin-top: 0;
-    padding-top: 18px;
-}
-
-.nav-heading {
-    margin: 0 16px 8px;
-    color: var(--secondary-text);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-}
-
-.nav-item {
-    min-height: clamp(31px, 5vh, 44px);
+.workspace {
     display: flex;
     align-items: center;
-    gap: 12px;
-    border-radius: 6px;
-    padding: 0 16px;
-    color: var(--primary-text);
-    text-decoration: none;
-    font-size: 16px;
-    transition: background 160ms ease, color 160ms ease;
+    gap: 16px;
+    padding: 18px 20px;
 }
 
-.nav-item svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    stroke-width: 1.8;
-}
-
-.nav-item:hover {
-    background: var(--primary-btns-hover);
-    color: var(--primary-text);
-}
-
-.settings-item {
-    margin: 5px 10px 10px;
-}
-
-.workspace {
-    flex: 1;
-    min-width: 0;
-    padding: 16px;
-}
-
-.workspace .page-history {
+.page-history {
     position: static;
 }
 
-#signed-in-user {
-    margin: 8px 16px;
-    color: #b7c3d1;
-    font-size: 13px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-#logout-button {
-    margin: 0 10px;
-    padding: 8px 14px;
-    border: 1px solid #995a58;
-    border-radius: 6px;
-    background: #754442;
-    color: #fff3f1;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: background 150ms ease;
-}
-
-#logout-button:hover {
-    background: #905451;
+h1 {
+    margin: 0;
+    font-size: 25px;
 }

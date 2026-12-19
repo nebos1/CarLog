@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarLog | Edit vehicle</title>
+    <link rel="stylesheet" href="./edit-vehicle.css">
+</head>
+<body>
+    <aside class="sidebar"></aside>
+    <main>
+        <header>
+            <div class="page-history">
+                <button class="arrow-back" aria-label="Go back" title="Go back">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <button class="arrow-forward" aria-label="Go forward" title="Go forward">
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+            <a href="./vehicles.html">Vehicles</a>
+            <i data-lucide="chevron-right"></i>
+            <a id="details-link">Vehicle details</a>
+            <i id="details-arrow" data-lucide="chevron-right"></i>
+            <strong id="form-title">Edit vehicle</strong>
+        </header>
+
+        <p id="status" role="status">Loading vehicle…</p>
+        <form id="edit-form" autocomplete="off" hidden>
+            <div class="summary">
+                <div>
+                    <h1 id="name"></h1>
+                    <span id="plate"></span>
+                </div>
+                <img id="image" alt="">
+            </div>
+
+            <section id="owner-section">
+                <h2><i data-lucide="contact"></i>Vehicle and owner</h2>
+                <div class="owner-fields">
+                    <label>Registration plate <b>*</b><input name="registration_plate" required></label>
+                    <label>Owner<small>Recommended</small><input name="owner"></label>
+                    <label>Phone<small>Recommended</small><input name="phone" type="tel"></label>
+                </div>
+            </section>
+
+            <section>
+                <h2><i data-lucide="gauge"></i><span id="mileage-heading">Mileage</span></h2>
+                <div class="mileage-fields">
+                    <div class="reading-field">
+                        <label for="reading"><span id="reading-label">Odometer</span> <b>*</b></label>
+                        <div class="reading-controls">
+                            <input id="reading" name="reading" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" required>
+                            <select id="reading-unit" name="unit" aria-label="Reading unit">
+                                <option value="km" title="Kilometres">km</option>
+                                <option value="mi" title="Miles">mi</option>
+                                <option value="h" title="Engine hours">h</option>
+                            </select>
+                        </div>
+                    </div>
+                    <label><span id="status-label">Mileage status</span>
+                        <select id="meter-status" name="status">
+                            <option>Unknown</option>
+                            <option>Verified</option>
+                            <option>Rolled back</option>
+                            <option>Odometer replaced</option>
+                        </select>
+                    </label>
+                    <label id="actual-field" hidden><span id="actual-label">Actual mileage</span>
+                        <span class="measurement">
+                            <input name="actual" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="Unknown">
+                            <span class="unit" id="actual-unit">km</span>
+                        </span>
+                    </label>
+                </div>
+                <div class="mileage-info" id="mileage-info" hidden>
+                    <div class="estimate-row">
+                        <label class="estimate"><input type="checkbox" id="estimated" aria-describedby="estimate-help">Estimated</label>
+                        <span>Difference <strong id="difference" aria-live="polite"></strong></span>
+                    </div>
+                    <p id="estimate-help">Tick for an estimate. Leave unticked if verified.<br>Leave the actual reading blank if unknown.</p>
+                </div>
+                <div id="reading-warning" role="status" hidden>
+                    <i data-lucide="triangle-alert"></i>
+                    <span id="warning-text"></span>
+                </div>
+            </section>
+
+            <section id="identity-section">
+                <h2><i data-lucide="car"></i>Vehicle identity</h2>
+                <div class="fields">
+                    <label>Make <b>*</b><input name="make" required></label>
+                    <label>Model <b>*</b><input name="model" required></label>
+                    <label>Generation<small>Recommended</small><input name="generation" placeholder="e.g. B7 or B8"></label>
+                    <label>Year <b>*</b><input name="manufacture_year" inputmode="numeric" pattern="[1-9][0-9]{3}" maxlength="4" required></label>
+                    <label>VIN<small>Recommended</small><input name="vin"></label>
+                    <label>First registration<input id="first-registration" name="first_registration" type="date"></label>
+                    <label>Body type <b>*</b><select id="type" required><option value="">Select type</option></select></label>
+                    <label>Color<input name="color"></label>
+                    <label id="variant" hidden>Silhouette<select id="variant-options"></select></label>
+                </div>
+            </section>
+
+            <section>
+                <h2><i data-lucide="engine"></i>Technical specifications</h2>
+                <div class="fields">
+                    <label>Engine displacement
+                        <span class="measurement">
+                            <input name="engine" inputmode="decimal" pattern="[0-9]+([.,][0-9]+)?" placeholder="2.0">
+                            <span class="unit">L</span>
+                        </span>
+                    </label>
+                    <label>Engine code<input name="engine_code"></label>
+                    <div>
+                        <label>Fuel
+                            <select name="fuel">
+                                <option class="select-prompt" value="">Select fuel</option>
+                                <option>Petrol</option>
+                                <option>Diesel</option>
+                                <option>LPG</option>
+                                <option>CNG</option>
+                                <option>Petrol + LPG</option>
+                                <option>Petrol + CNG</option>
+                                <option>Hybrid</option>
+                                <option>Plug-in hybrid</option>
+                                <option>Electric</option>
+                                <option>Hydrogen</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </label>
+                        <input id="other-fuel" aria-label="Other fuel" placeholder="Enter fuel type" hidden>
+                    </div>
+                    <label>Power
+                        <span class="measurement">
+                            <input name="power" inputmode="numeric" pattern="[0-9]+" placeholder="150">
+                            <span class="unit">hp</span>
+                        </span>
+                    </label>
+                    <label>Gearbox
+                        <select name="gearbox">
+                            <option class="select-prompt" value="">Select gearbox</option>
+                            <option>Manual</option>
+                            <option>Automatic</option>
+                            <option>Semi-automatic</option>
+                        </select>
+                    </label>
+                    <label>Gearbox code<input name="gearbox_code"></label>
+                    <label>Number of gears<input name="gears" inputmode="numeric" pattern="[0-9]+"></label>
+                    <label>Drive<input name="drive" placeholder="e.g. RWD"></label>
+                </div>
+            </section>
+
+            <footer>
+                <div class="footer-info">
+                    <div class="field-guide"><b>*</b> Required<br>Unmarked fields are optional.</div>
+                    <span id="save-message" role="status"></span>
+                </div>
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" id="save">Save changes</button>
+            </footer>
+        </form>
+    </main>
+    <script src="../components/navbar/navbar.js"></script>
+    <script src="../../assets/vendor/lucide.min.js"></script>
+    <script src="../../assets/lucide-icons.js"></script>
+    <script src="../components/lifo.js"></script>
+    <script src="../components/vehicle-types.js"></script>
+    <script src="./mileage.js"></script>
+    <script src="./edit-vehicle.js"></script>
+</body>
+</html>
