@@ -44,7 +44,8 @@ require("../electron/main.js");
 
 async function test(win) {
     const db = require("../electron/database.js").getDatabase();
-    assert.equal(db.location(), path.join(profile, "carlog.db"));
+    // macOS can report the same temporary folder as /var or /private/var.
+    assert.equal(fs.realpathSync(db.location()), fs.realpathSync(path.join(profile, "carlog.db")));
     const { snapshot, restore, createShortcut } = require("../electron/settings.js");
     const web = win.webContents;
     const run = script => web.executeJavaScript(script);
