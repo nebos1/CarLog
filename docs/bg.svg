@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="46" viewBox="0 0 168 46">
+  <title>Български</title>
+  <rect x="0.5" y="0.5" width="167" height="45" rx="9" fill="#bf430c" stroke="#e5692e"/>
+  <g transform="translate(29 23)" fill="none" stroke="#fff" stroke-width="1.8">
+    <circle r="10"/>
+    <ellipse rx="4.3" ry="10"/>
+    <path d="M-10 0H10"/>
+  </g>
+  <text x="99" y="29" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="18" font-weight="bold">Български</text>
+</svg>
